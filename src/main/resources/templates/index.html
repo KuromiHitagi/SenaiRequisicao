@@ -1,10 +1,146 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Teste</title>
+
+    <link rel="stylesheet" href="../static/style.css">
 </head>
 <body>
+    <main>
+        <h1>Abubleble</h1>
+        <button onclick="cadastrar('Nicolas Freitas Souza', '123.456.789-12', 'nick.freitas@gmail.com')">Cadastrar</button>
+        <button onclick="listar()">Listar</button>
+        <button onclick="atualizarTudo('8035cb63-d39c-4687-b09e-2ed0652280da', 'Nick Freitas Souza', '123.456.789-12', 'nicolas.freitas@gmail.com')">Atualizar Tudo</button>
+        <button onclick="atualizarParcial('8035cb63-d39c-4687-b09e-2ed0652280da', 0, 'Nicolas')">Atualizar Parcial</button>
+        <button onclick="apagar('8035cb63-d39c-4687-b09e-2ed0652280da')">Delete</button>
 
+        <div id="abubleble"></div>
+    </main>
 </body>
+<script>
+    let uuid = '';
+    function cadastrar(nome, cpf, email) {
+        const dados = {
+            "nome": nome,
+            "cpf": cpf,
+            "email": email
+        }
+
+        fetch("http://localhost:8080/user/register", {
+            method: 'POST',
+            headers: {
+                'Content-type': 'application/json'
+            },
+            body: JSON.stringify(dados)
+        })
+            .then(resposta => {
+                if(resposta.ok) {
+                    alert("Cadastrado com sucesso!")
+                    listar()
+                } else {
+                    alert("Erro ao cadastrar!")
+                }
+            })
+            .catch(erro => {
+                console.error('Erro na rede ou servidor fora do ar: ', erro)
+            })
+    }
+    function listar() {
+        fetch('http://localhost:8080/user/listar')
+            .then(resposta => resposta.json())
+            .then(users => {
+                const container = document.getElementById("abubleble")
+                container.innerHTML = ''
+
+                users.forEach(u => {
+                    const p = document.createElement('p')
+                    p.textContent = `ID: ${u.id} | Nome: ${u.nome} | CPF: ${u.cpf} | Email: ${u.email}`
+
+                    container.appendChild(p)
+                })
+            })
+            .catch(erro => {
+                console.error("Erro ao requisitar os dados: ", erro)
+                alert("Erro ao realizar requisição!")
+            })
+    }
+    function atualizarTudo(id, nome, cpf, email) {
+        const dadosAtualizados = {
+            nome: nome,
+            cpf: cpf,
+            email: email
+        }
+
+        fetch(`http://localhost:8080/user/change/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-type': 'application/json'
+            },
+            body: JSON.stringify(dadosAtualizados)
+        })
+            .then(resposta => {
+                if(resposta.ok) {
+                    alert("Atualizado com sucesso!")
+                    listar()
+                } else {
+                    alert("Erro ao atualizar usuario!")
+                }
+            })
+            .catch(erro => {
+                console.error("Erro na requisição PUT: ", erro)
+            })
+    }
+    function atualizarParcial(id, campo, valor) {
+        let qualCampo = '';
+        switch (campo) {
+            case 0: qualCampo = 'nome'; break;
+            case 1: qualCampo = 'cpf'; break;
+            case 2: qualCampo = 'email'; break;
+        }
+
+        const dadoParcial = {
+            [qualCampo]: valor
+        }
+
+        fetch(`http://localhost:8080/user/parcial-change/${id}`, {
+            method: 'PATCH',
+            headers: {
+                'Content-type': 'application/json'
+            },
+            body: JSON.stringify(dadoParcial)
+        })
+
+            .then(resposta => {
+                if(resposta.ok) {
+                    alert("Dado parcial atualizado com sucesso!")
+                    listar()
+                } else{
+                    alert("Erro ao atualizar o campo!")
+                }
+            })
+            .catch(erro => {
+                console.error('Erro na requisição PATCH: ', erro)
+            })
+    }
+    function apagar(id) {
+        fetch(`http://localhost:8080/user/delete/${id}`, {
+            method: 'DELETE'
+        })
+            .then(resposta => {
+                if(resposta.ok) {
+                    listar()
+                    return resposta.text()
+                }
+                throw new Error("Erro ao apagar usuario! ")
+            })
+            .then(msg => {
+                alert(msg)
+            })
+            .catch(erro => {
+                console.error(erro)
+                alert("Não foi possivel apagar o usuário! ")
+            })
+    }
+</script>
 </html>

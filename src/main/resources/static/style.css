@@ -1,0 +1,29 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all ease 0.2s;
+}
+
+/* CLASSE PARA VÁRIAS UTILIZAÇÕES */
+.Grow{
+    transform: scale(1.05);
+}
+
+html,
+body{
+    width: 100vw;
+    min-height: 100vh;
+
+    background-color: #202020;
+    color: #c2c2c2;
+}
+
+main{
+    flex: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
