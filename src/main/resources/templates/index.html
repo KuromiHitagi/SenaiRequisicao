@@ -11,15 +11,14 @@
         <h1>Abubleble</h1>
         <button onclick="cadastrar('Nicolas Freitas Souza', '123.456.789-12', 'nick.freitas@gmail.com')">Cadastrar</button>
         <button onclick="listar()">Listar</button>
-        <button onclick="atualizarTudo('8035cb63-d39c-4687-b09e-2ed0652280da', 'Nick Freitas Souza', '123.456.789-12', 'nicolas.freitas@gmail.com')">Atualizar Tudo</button>
-        <button onclick="atualizarParcial('8035cb63-d39c-4687-b09e-2ed0652280da', 0, 'Nicolas')">Atualizar Parcial</button>
-        <button onclick="apagar('8035cb63-d39c-4687-b09e-2ed0652280da')">Delete</button>
+        <button onclick="atualizarTudo('Nick Freitas Souza', '123.456.789-12', 'nicolas.freitas@gmail.com')">Atualizar Tudo</button>
+        <button onclick="atualizarParcial(0, 'Nicolas')">Atualizar Parcial</button>
+        <button onclick="apagar()">Delete</button>
 
         <div id="abubleble"></div>
     </main>
 </body>
 <script>
-    let uuid = '';
     function cadastrar(nome, cpf, email) {
         const dados = {
             "nome": nome,
