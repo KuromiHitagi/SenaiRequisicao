@@ -1,5 +1,8 @@
-package com.senai.sql.usuario;
+package com.senai.sql.interface_ui.controller;
 
+import com.senai.sql.domain.entity.Usuario;
+import com.senai.sql.domain.repository.UsuarioRepository;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -31,7 +34,7 @@ public class UsuarioController {
     }
 
     @PostMapping("/register")
-    public Usuario cadastrarUsuario(@RequestBody Usuario usuario) {
+    public Usuario cadastrarUsuario(@Valid @RequestBody Usuario usuario) {
         return usuarioRepository.save(usuario);
     }
 

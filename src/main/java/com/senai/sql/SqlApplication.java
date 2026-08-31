@@ -1,13 +1,7 @@
 package com.senai.sql;
 
-import com.senai.sql.usuario.Usuario;
-import com.senai.sql.usuario.UsuarioRepository;
-import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.context.annotation.Bean;
-
-import java.util.UUID;
 
 @SpringBootApplication
 public class SqlApplication {

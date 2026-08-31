@@ -1,5 +1,6 @@
-package com.senai.sql.usuario;
+package com.senai.sql.domain.repository;
 
+import com.senai.sql.domain.entity.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.UUID;

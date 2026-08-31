@@ -1,4 +1,4 @@
-package com.senai.sql.usuario;
+package com.senai.sql.domain.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
