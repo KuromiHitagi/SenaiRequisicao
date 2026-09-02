@@ -34,6 +34,11 @@ public class Usuario {
     @Column(name = "nome", nullable = false, length = 150)
     private String nome;
 
+    @NotBlank(message = "Senha é obrigatória")
+    @Size(min = 8, max = 100, message = "Senha deve ter no mínimo 8 caracteres")
+    @Column(name = "senha", nullable = false, length = 8)
+    private String senha;
+
     @NotBlank(message = "CPF é obrigatório")
     @Pattern(regexp = "\\d{11}", message = "CPF deve conter exatamente 11 dígitos")
     @Column(name = "cpf", nullable = false, length = 11, unique = true)

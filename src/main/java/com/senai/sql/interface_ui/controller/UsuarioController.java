@@ -1,5 +1,6 @@
 package com.senai.sql.interface_ui.controller;
 
+import com.senai.sql.application.service.UsuarioService;
 import com.senai.sql.domain.entity.Usuario;
 import com.senai.sql.domain.repository.UsuarioRepository;
 import jakarta.validation.Valid;
@@ -15,60 +16,38 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @RequestMapping("/user")
 public class UsuarioController {
-    final UsuarioRepository usuarioRepository;
+
+    private final UsuarioService usuarioService;
+    private final UsuarioRepository usuarioRepository;
 
     @GetMapping("/listar")
     public List<Usuario> listarUsuarios() {
-        return usuarioRepository.findAll();
+        return usuarioService.findAll();
     }
 
     @GetMapping("/listar/{id}")
     public Usuario buscarUsuario(@PathVariable UUID id) {
-        Optional<Usuario> usuarioOpt = usuarioRepository.findById(id);
-
-        if(usuarioOpt.isPresent()) {
-            return usuarioOpt.get();
-        } else{
-            throw new RuntimeException("User not found");
-        }
+        return usuarioService.findById(id);
     }
 
     @PostMapping("/register")
     public Usuario cadastrarUsuario(@Valid @RequestBody Usuario usuario) {
-        return usuarioRepository.save(usuario);
+        return usuarioService.save(usuario);
     }
 
     @PutMapping("/change/{id}")
     public Usuario atualizarUsuario(@PathVariable UUID id, @RequestBody Usuario usuario) {
-        Usuario usuarioExistente = buscarUsuario(id);
-
-        usuarioExistente.setNome(usuario.getNome());
-        usuarioExistente.setCpf(usuario.getCpf());
-        usuarioExistente.setEmail(usuario.getEmail());
-
-        return usuarioRepository.save(usuarioExistente);
+        return usuarioService.update(id, usuario);
     }
 
     @PatchMapping("/parcial-change/{id}")
     public Usuario atualizarParcial(@PathVariable UUID id, @RequestBody Usuario usuario) {
-        Usuario usuarioExistente = buscarUsuario(id);
-
-        if(usuario.getNome() != null && usuario.getNome().isBlank()) {
-            usuarioExistente.setNome(usuario.getNome());
-        }
-        if(usuario.getCpf() != null && usuario.getCpf().isBlank()) {
-            usuarioExistente.setCpf(usuario.getCpf());
-        }
-        if(usuario.getEmail() != null && usuario.getEmail().isBlank()) {
-            usuarioExistente.setEmail(usuario.getEmail());
-        }
-
-        return usuarioRepository.save(usuarioExistente);
+        return usuarioService.parcialUpdate(id, usuario);
     }
 
     @DeleteMapping("/delete/{id}")
     public String apagarUsuario(@PathVariable UUID id) {
-        usuarioRepository.deleteById(id);
+        usuarioService.delete(id);
 
         return "Morto com sucesso...";
     }
