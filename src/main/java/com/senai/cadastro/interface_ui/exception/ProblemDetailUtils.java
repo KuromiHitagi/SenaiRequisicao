@@ -1,4 +1,4 @@
-package com.senai.sql.interface_ui.exception;
+package com.senai.cadastro.interface_ui.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -7,7 +7,6 @@ import java.net.URI;
 import java.time.LocalDateTime;
 
 public class ProblemDetailUtils {
-
     public static ProblemDetail buildProblem(
             HttpStatus status,
             String title,
@@ -19,7 +18,7 @@ public class ProblemDetailUtils {
         problem.setDetail(detail);
         problem.setInstance(URI.create(path));
         problem.setProperty("timestamp", LocalDateTime.now());
-        problem.setProperty("application", "sql");
+        problem.setProperty("application", "cadastroAPI");
         return problem;
     }
 }
